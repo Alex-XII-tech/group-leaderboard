@@ -1,7 +1,151 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Рейтинг группы</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#111917;color:#eef6ee;font:16px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px)}h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;line-height:1;margin:0 0 12px}.meta,small{color:#a7bdb2}input{width:100%;margin:8px 0 18px;padding:12px;background:#1a2823;color:inherit;border:1px solid #52685e;border-radius:8px;font:inherit}.scroll{overflow:auto}table{width:100%;min-width:740px;border-collapse:collapse;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid #34463d;vertical-align:top}th button{border:0;background:none;color:#b8f1c7;font:inherit;text-align:left;padding:0;cursor:pointer}small{display:block;font-size:.875rem}td:nth-child(3),td:nth-child(4),time{white-space:nowrap}button:focus-visible,input:focus-visible,.scroll:focus-visible{outline:2px solid #b8f1c7;outline-offset:2px}.project-site{display:inline-block;margin-top:3px;color:#b8f1c7;text-underline-offset:.18em}.project-site:focus-visible{outline:2px solid #b8f1c7;outline-offset:3px}.page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.creator-credit{margin:4px 0 12px;color:#f4d47b;font-weight:600;white-space:nowrap}@media(max-width:520px){.page-heading{flex-direction:column;gap:0}.creator-credit{margin:0 0 8px}}</style>
-<main><div class="page-heading"><h1>Рейтинг группы</h1><p class="creator-credit">Создатель XII</p></div><p class="meta">Срез 23.12.2026 11:48 МСК · Коммиты основной ветки · Ориентировочная готовность по ТЗ</p><p class="meta">Утренний контроль: 33 декабрьских репозитория сверены, 32 в таблице. 31 совпал по фамилии и теме, zabludshiy совпал по теме №33 без подтверждённой фамилии. Новый ozodboev не ранжирован: фактическая тема отличается от №45. Прочитано 28 PLAN.md, проверены ключевые файлы реализации, тестовые файлы и 33 адреса Sky. Проверка не равна полному запуску тестов или приёмке преподавателем.</p><p class="meta">Как читать оценку: 0% — пусто; 1% — план/шаблон; 2–30% — отдельные функции; 35–70% — частичная реализация; 75–90% — основные требования подтверждены по коду, докам и доступному демо; 100% отмечает сдачу по сообщению XII. Проценты ориентировочные, не официальные баллы.</p><label for="q">Поиск по проекту, теме или технологии</label><input id="q" type="search" placeholder="Например, PostgreSQL"><div class="scroll" tabindex="0" role="region" aria-label="Таблица рейтинга"><table><thead><tr><th scope="col" aria-sort="ascending"><button data-sort="rank">Место ↑</button></th><th scope="col"><button data-sort="name">Проект</button></th><th scope="col">Готовность</th><th scope="col"><button data-sort="commits">Коммиты</button></th><th scope="col"><button data-sort="date">Последний коммит</button></th><th scope="col">Архитектура и прогресс</th></tr></thead><tbody>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090e18"><title>Рейтинг группы · XII</title><style>
+:root{color-scheme:dark;--bg:#090e18;--panel:#101827;--panel2:#0e1624;--line:#25354a;--text:#e9f1fb;--mute:#a5b4ca;--soft:#8295af;--cyan:#5be3f4;--blue:#8eb1ff;--green:#57e7ab;--r:15px;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(ellipse at 75% -5%,#1a3150 0,transparent 55%),radial-gradient(ellipse at 0% 5%,#133143 0,transparent 45%),var(--bg);min-height:100vh}
+body::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1;pointer-events:none;background-image:linear-gradient(#8bb9f309 1px,transparent 1px),linear-gradient(90deg,#8bb9f309 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(#000,transparent)}
+main{max-width:1450px;margin:auto;padding:28px clamp(16px,3.8vw,52px) 48px}
+a{color:var(--cyan);text-underline-offset:.2em}
+a:hover{color:white}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 20px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:11px;font:bold 14px/1.2 var(--mono);letter-spacing:.075em;color:#d9e7fa}
+.brand-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid #65d8ed78;border-radius:10px;background:linear-gradient(145deg,#173b52,#162137);color:var(--cyan);box-shadow:0 0 28px #5be3f418;font-size:15px}
+.brand small{display:block;color:var(--soft);font-size:12px;letter-spacing:0;font-weight:400;margin-top:3px}
+.creator-credit{margin:0;color:var(--mute);font:13px var(--mono);white-space:nowrap}
+.hero{margin-bottom:26px}
+.eyebrow{font:600 13px var(--mono);color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(2.4rem,5.5vw,4.35rem);letter-spacing:-.055em;line-height:1.04;margin:0 0 14px;font-weight:760}
+.hero h1 span{color:var(--cyan)}
+.meta{color:var(--mute);font-size:14px;line-height:1.6;margin:0 0 12px}
+.hero .meta{max-width:900px;color:#bdcbe0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 29px}
+.stat{position:relative;min-width:0;background:linear-gradient(150deg,#142238,#101827 74%);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;overflow:hidden}
+.stat::after{content:"";position:absolute;right:12px;top:15px;width:25px;height:25px;border:1px solid #79a8ed26;border-radius:8px;transform:rotate(12deg)}
+.stat:nth-child(2)::after{border-radius:50%}
+.stat:nth-child(3)::after{border-color:#57e7ab43;transform:rotate(45deg);width:18px;height:18px}
+.stat:nth-child(4)::after{height:13px;top:20px;transform:none;border-radius:3px;background:linear-gradient(90deg,#5be3f465 60%,transparent 60%);border-color:#5be3f446}
+.stat-label{display:block;font-size:14px;color:var(--mute);max-width:calc(100% - 24px)}
+.stat-value{display:block;font:700 clamp(1.7rem,3.2vw,2.4rem)/1.2 var(--mono);margin-top:7px;letter-spacing:-.05em;color:var(--cyan)}
+.stat:nth-child(3) .stat-value{color:var(--green)}
+.stat-caption{display:block;margin-top:4px;color:var(--soft);font-size:12px}
+.board{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 70px #00000028}
+.board-head{padding:21px 23px 17px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#141f32,#0e1624)}
+.board-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:16px}
+h2{font-size:clamp(1.25rem,2.4vw,1.65rem);letter-spacing:-.025em;margin:0;font-weight:680;line-height:1.25}
+.result-count{color:var(--soft);font:13px var(--mono);white-space:nowrap}
+.tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.search{position:relative;flex:1 1 270px;min-width:0;max-width:530px}
+.search label,.sort-control label{display:block;color:var(--mute);margin:0 0 6px;font-size:13px;font-weight:550}
+.input-wrap{position:relative}
+.search-icon{width:18px;height:18px;position:absolute;top:14px;left:13px;color:var(--soft);pointer-events:none}
+input[type=search],select{border:1px solid #35485f;background:#0a1321;color:var(--text);border-radius:9px;min-height:46px;padding:10px 12px;width:100%;transition:border-color .15s,background .15s}
+input[type=search]{padding-left:41px}
+input::placeholder{color:#8093ae}
+input:hover,select:hover{border-color:#5c7899}
+input:focus,select:focus{border-color:var(--cyan);outline:2px solid #5be3f42c;outline-offset:0}
+.sort-control{flex:0 1 210px;min-width:160px}
+select{appearance:none;padding-right:34px;background:#0a1321 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23a5b4ca' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/15px no-repeat}
+.filters{display:flex;gap:7px;flex:1 1 330px;flex-wrap:wrap;margin-top:12px}
+.filter{border:1px solid #30445e;background:#121e30;color:#b9c9de;border-radius:7px;font-size:14px;padding:7px 12px;min-height:37px;white-space:nowrap;transition:background .15s,border-color .15s}
+.filter:hover{border-color:#5be3f4a0;color:var(--text)}
+.filter[aria-pressed=true]{color:#ccf7ff;border-color:#5be3f479;background:#1a4355}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;min-width:920px;table-layout:fixed}
+thead{background:#101b2c;color:#bccce0}
+th{padding:13px 15px;text-align:left;font-size:13px;font-weight:650;border-bottom:1px solid #334760;line-height:1.35}
+th:nth-child(1){width:76px;text-align:center;padding-left:9px;padding-right:9px}
+th:nth-child(2){width:22%}
+th:nth-child(3){width:14%}
+th:nth-child(4){width:11%}
+th:nth-child(5){width:15%}
+th button{border:0;background:transparent;color:inherit;padding:0;text-align:left;font:inherit;white-space:nowrap}
+th[aria-sort=ascending] button,th[aria-sort=descending] button{color:var(--cyan)}
+th[aria-sort=ascending] button::after{content:" ▴";font-size:12px}
+th[aria-sort=descending] button::after{content:" ▾";font-size:12px}
+td{padding:16px 15px;vertical-align:top;border-bottom:1px solid #223247;font-size:15px;overflow-wrap:anywhere;line-height:1.45}
+tr:last-child td{border-bottom:0}
+tbody tr{background:#101927;transition:background .12s}
+tbody tr:nth-child(even){background:#0d1624}
+tbody tr:hover{background:#172438}
+td:first-child{color:#8095b4;font:600 15px/1.5 var(--mono);text-align:center}
+.rank-chip{display:inline-flex;min-width:36px;min-height:35px;align-items:center;justify-content:center;border:1px solid #2e405b;border-radius:8px;background:#142034;color:#afc2db}
+tr[data-rank="1"] .rank-chip{color:#62f0b3;border-color:#2e735d;background:#173a32}
+tr[data-rank="2"] .rank-chip,tr[data-rank="3"] .rank-chip{color:#82d8f6;border-color:#31536a;background:#173247}
+td:nth-child(2){font:650 16px/1.4 var(--mono);color:#eaf1ff}
+small{display:block;font:400 14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--mute);margin-top:5px}
+.topic{font-size:13px;color:#99aac2;margin:5px 0 6px}
+.project-site{display:inline-flex;align-items:center;min-height:30px;font:550 12px/1.3 system-ui,sans-serif;border:1px solid #34627a;background:#123042;color:#9be9f5;text-decoration:none;padding:5px 8px;border-radius:6px;margin-top:4px}
+.project-site:hover{background:#20546a;color:white}
+td:nth-child(3),td:nth-child(4),time{white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:nth-child(3){font-weight:730;font-size:18px;color:var(--cyan)}
+td:nth-child(3) small{font-size:12px;white-space:normal}
+td:nth-child(4){font-weight:650;color:#d6e2f5}
+td:nth-child(4) small,td:nth-child(5) small{font:12px var(--mono);color:var(--soft);margin-top:5px;white-space:normal}
+td:nth-child(5){font-size:13px;color:#c5d5e9}
+td:nth-child(6){font-size:14px;font-weight:600;color:#d8e6fb}
+td:nth-child(6) small{font-weight:400;line-height:1.55}
+.progress-track{height:6px;width:100%;border-radius:10px;background:#293b52;margin-top:9px;overflow:hidden}
+.progress-fill{height:100%;width:var(--value);border-radius:inherit;background:linear-gradient(90deg,#4373df,#5be3f4)}
+tr[data-progress=low] td:nth-child(3){color:#9eafc9}
+tr[data-progress=low] .progress-fill{background:#6e8aa8}
+tr[data-progress=mid] td:nth-child(3){color:#9db7ff}
+tr[data-progress=mid] .progress-fill{background:linear-gradient(90deg,#5469d7,#9cb7ff)}
+tr[data-progress=done] td:nth-child(3){color:var(--green)}
+tr[data-progress=done] .progress-fill{background:linear-gradient(90deg,#229978,#57e7ab)}
+#empty{padding:30px;text-align:center;color:var(--mute);margin:0}
+#missing-projects{scroll-margin-top:20px}
+.unmatched{margin-top:25px;background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:var(--r)}
+.unmatched h2{margin-bottom:10px}
+.unmatched ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.unmatched li{background:#0c1625;border:1px solid #22334b;border-radius:9px;padding:11px 13px;color:#d4deed;font-size:14px;min-width:0}
+.unmatched li:has(small){grid-column:1/-1}
+.method{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:#101927}
+.method summary{cursor:pointer;list-style-position:inside;padding:16px 20px;color:var(--blue);font-weight:600}
+.method-body{padding:0 20px 10px}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:25px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer a{color:var(--blue)}
+@media(max-width:900px){
+ main{padding:22px 16px 32px}.topbar{margin-bottom:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px 15px}
+ .board{background:transparent;overflow:visible;border:0;box-shadow:none}.board-head{border:1px solid var(--line);border-radius:var(--r);margin-bottom:13px;padding:17px}
+ .scroll{overflow:visible}table,tbody{display:block;width:100%;min-width:0;table-layout:auto}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody{display:grid;gap:12px}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"rank project" "progress progress" "commits date" "detail detail";border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0;gap:0 14px;background:linear-gradient(145deg,#142033,#101827 68%);position:relative}
+ tbody tr:nth-child(even){background:#111c2c}
+ td{display:block;border:0;padding:0;font-size:14px;min-width:0}
+ td:nth-child(1){grid-area:rank;text-align:left;position:absolute;top:15px;left:14px}
+ td:nth-child(2){grid-area:project;grid-column:1/-1;padding-left:50px;min-height:43px;word-break:break-word}
+ td:nth-child(3){grid-area:progress;margin:15px 0 14px;padding:12px 0 0;border-top:1px solid var(--line);font-size:20px}
+ td:nth-child(4){grid-area:commits;padding:0;font-size:16px}
+ td:nth-child(5){grid-area:date;padding:0;font-size:14px}
+ td:nth-child(6){grid-area:detail;margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-size:14px}
+ td:nth-child(3)::before,td:nth-child(4)::before,td:nth-child(5)::before,td:nth-child(6)::before{display:block;color:var(--soft);font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.02em;margin-bottom:3px}
+ td:nth-child(3)::before{content:"ГОТОВНОСТЬ"}td:nth-child(4)::before{content:"КОММИТЫ"}td:nth-child(5)::before{content:"ПОСЛЕДНИЙ КОММИТ"}td:nth-child(6)::before{content:"АРХИТЕКТУРА И ПРОГРЕСС"}
+ .progress-track{height:7px;margin-top:6px}.topic{font-size:14px}.project-site{min-height:32px;font-size:13px}
+ .sort-control{flex:1 1 180px}.search{max-width:none;flex-basis:100%}.filters{margin-top:11px;gap:6px}.filter{font-size:13px;padding:7px 10px}
+ .unmatched{padding:17px}.unmatched ul{grid-template-columns:1fr}.unmatched li{font-size:14px}
+}
+@media(max-width:420px){main{padding:17px 12px 28px}.hero h1{font-size:2.55rem}.creator-credit{font-size:12px}.brand{gap:7px;font-size:12px}.brand-mark{width:33px;height:33px}.brand small{font-size:11px}.stat-label{font-size:13px;max-width:none}.stat::after{display:none}.stat-caption{font-size:11px}.board-head{padding:14px}.board-heading{gap:8px}.result-count{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><main><header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">XII</span><div>GROUP RANK<small>Рейтинг учебных проектов</small></div></div><p class="creator-credit">Создатель XII</p></header>
+<section class="hero"><p class="eyebrow">Панель мониторинга</p><h1>Рейтинг <span>группы</span></h1><p class="meta">Срез 23.12.2026 11:48 МСК · Коммиты основной ветки · Ориентировочная готовность по ТЗ</p></section>
+<section class="stats" aria-label="Сводка рейтинга">
+ <div class="stat"><span class="stat-label">В таблице</span><strong class="stat-value" id="stat-total">—</strong><span class="stat-caption">проектов</span></div>
+ <div class="stat"><span class="stat-label">Публичные демо</span><strong class="stat-value" id="stat-demo">—</strong><span class="stat-caption">проверенные ссылки</span></div>
+ <div class="stat"><span class="stat-label">Проекты сданы</span><strong class="stat-value" id="stat-done">—</strong><span class="stat-caption">по отметкам XII</span></div>
+ <div class="stat"><span class="stat-label">Средняя готовность</span><strong class="stat-value" id="stat-avg">—</strong><span class="stat-caption">ориентировочно</span></div>
+</section>
+<section class="board" aria-labelledby="ranking-title">
+ <div class="board-head">
+  <div class="board-heading"><h2 id="ranking-title">Таблица проектов</h2><span class="result-count" id="result-count" aria-live="polite"></span></div>
+  <div class="tools"><div class="search"><label for="q">Поиск по проекту, теме или технологии</label><div class="input-wrap"><svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Например, PostgreSQL" autocomplete="off"></div></div>
+  <div class="sort-control"><label for="sort-mode">Сортировка</label><select id="sort-mode"><option value="rank:1">По месту</option><option value="rank:-1">По месту (обратно)</option><option value="name:1">По имени (А–Я)</option><option value="name:-1">По имени (Я–А)</option><option value="commits:-1">Больше коммитов</option><option value="commits:1">Меньше коммитов</option><option value="date:-1">Свежие коммиты</option><option value="date:1">Старые коммиты</option></select></div></div>
+  <div class="filters" aria-label="Фильтр проектов"><button type="button" class="filter" data-filter="all" aria-pressed="true">Все проекты</button><button type="button" class="filter" data-filter="demo" aria-pressed="false">С демо</button><button type="button" class="filter" data-filter="done" aria-pressed="false">Сданы</button><button type="button" class="filter" data-filter="high" aria-pressed="false">75% и выше</button><button type="button" class="filter" data-filter="start" aria-pressed="false">План / шаблон</button></div>
+ </div>
+ <div class="scroll" tabindex="0" role="region" aria-label="Таблица рейтинга"><table role="table"><thead><tr><th scope="col" aria-sort="ascending"><button type="button" data-sort="rank">Место</button></th><th scope="col"><button type="button" data-sort="name">Проект</button></th><th scope="col">Готовность</th><th scope="col"><button type="button" data-sort="commits">Коммиты</button></th><th scope="col"><button type="button" data-sort="date">Последний коммит</button></th><th scope="col">Архитектура и прогресс</th></tr></thead><tbody>
 <tr data-rank="1" data-name="vasiliev" data-commits="4" data-date="12-22 12:28"><td>1</td><td>vasiliev<small class="topic">№ 8 · Тайм-трекер Pomodoro с аналитикой</small><a class="project-site" href="https://vasiliev.sky-public.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт проекта vasiliev">Открыть сайт</a><small style="color:#b8f1c7;font-weight:600">✓ Проект сдан (сообщено XII)</small></td><td>100%<small>по сообщению XII</small></td><td>4</td><td><time>12-22 12:28</time><small>f082d8d</small></td><td>C# · Blazor Server · PostgreSQL<small>Сдан по сообщению XII. Код таймера, агрегатов, CSV/JSON; есть SQL-замер на 100 тыс. сессий и тесты восстановления. Демо и БД доступны. Уведомления при закрытом браузере не гарантированы.</small><small>PLAN.md прочитан · deploy.yml есть</small></td></tr>
 <tr data-rank="2" data-name="yagodko" data-commits="10" data-date="12-21 14:06"><td>2</td><td>yagodko<small class="topic">№ 47 · Магазин безалкогольных напитков</small><a class="project-site" href="https://yagodko.sky-public.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт проекта yagodko">Открыть сайт</a></td><td>90%</td><td>10</td><td><time>12-21 14:06</time><small>4f4369d</small></td><td>C# · Blazor · EF Core · PostgreSQL<small>PLAN сообщает о завершении 10 этапов. Подтверждены код каталога, фильтров, оформления заказа с транзакцией, административные сервисы и тестовые файлы. Sky открывает вход; заявленные 54 теста и полный путь покупателя не прогонялись.</small><small>PLAN.md прочитан · deploy.yml есть</small></td></tr>
 <tr data-rank="3" data-name="morozov" data-commits="41" data-date="12-23 01:06"><td>3</td><td>morozov<small class="topic">№ 22 · Дневник симптомов и аллергий</small><a class="project-site" href="https://morozov.sky-public.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт проекта morozov">Открыть сайт</a><small style="color:#f4d47b" title="Отметка от XII">★ Крутой проект</small></td><td>85%</td><td>41</td><td><time>12-23 01:06</time><small>49339d2</small></td><td>ASP.NET Razor Pages · SQLite<small>Код дневника, агрегации, факторов и отчётов; отдельные тесты аналитики, CSV и пропусков. Демо открывается; тесты и сценарии с данными полностью не прогонялись.</small><small>PLAN.md прочитан · deploy.yml есть</small></td></tr>
@@ -34,30 +178,55 @@
 <tr data-rank="30" data-name="zholobov" data-commits="4" data-date="12-14 13:30"><td>30</td><td>zholobov<small class="topic">№ 7 · Учебное портфолио и компетенции</small></td><td>1%</td><td>4</td><td><time>12-14 13:30</time><small>7e8625a</small></td><td>—<small>В репозитории только подробный PLAN.md: рубрикатор, баллы, экспорт и пересчёт.</small><small>PLAN.md прочитан</small></td></tr>
 <tr data-rank="31" data-name="abdurahimov" data-commits="0" data-date=""><td>31</td><td>abdurahimov<small class="topic">№ 21 · Дневник питания и КБЖУ</small></td><td>0%</td><td>0</td><td>—</td><td>—<small>GitHub подтверждает пустой репозиторий.</small><small>Пустой репозиторий</small></td></tr>
 <tr data-rank="32" data-name="abirova" data-commits="0" data-date=""><td>32</td><td>abirova<small class="topic">№ 37 · Кулинарная книга с меню</small></td><td>0%</td><td>0</td><td>—</td><td>—<small>GitHub подтверждает пустой репозиторий.</small><small>Пустой репозиторий</small></td></tr>
-</tbody></table></div><p id="empty" hidden role="status">Проекты не найдены</p><p class="meta"><a style="color:#b8f1c7" href="https://gist.github.com/AgnimaGocran/65d7cd1c3546b3fcfc8017ae00f71df6">Список тем преподавателя</a></p><section aria-labelledby="missing-projects"><h2 id="missing-projects">Темы без подтверждённого соответствия репозиторию</h2><p class="meta">В списке преподавателя 38 фамилий. Для следующих 7 точное соответствие учебному репозиторию не подтверждено; не назначаю им проценты.</p><ul><li>№ 1 · Мкртчян: тренажёр интервальных повторений</li><li>№ 3 · Рахимов: генератор вариантов контрольных работ</li><li>№ 16 · Рамазанов: сплиттер счетов</li><li>№ 33 · Евдокимов: судоку (репозиторий zabludshiy совпадает по теме, автор не подтверждён)</li><li>№ 35 · Журавков: пошаговая игра с ИИ</li><li>№ 41 · Турсунов: учёт покупок, чеков и гарантий</li><li>№ 45 · Озодбоев: пакетная обработка изображений<small>Новый репозиторий ozodboev: 3 коммита, последний 23.12 в 07:35 МСК (4b01583). В коде фактически дневник питания на Rust / Axum / SQLite: записи, продукты, порции, калории и нутриенты, дневные итоги. PLAN.md нет, Sky отвечает 503. Тема отличается от №45; оценка по ней не присвоена.</small></li></ul></section></main>
-<script>
-const input=document.querySelector('#q'), body=document.querySelector('tbody'), rows=[...body.rows], buttons=[...document.querySelectorAll('[data-sort]')];
-let key='rank', direction=1;
+</tbody></table></div><p id="empty" hidden role="status">Проекты не найдены</p></section><section class="unmatched" aria-labelledby="missing-projects"><h2 id="missing-projects">Темы без подтверждённого соответствия репозиторию</h2><p class="meta">В списке преподавателя 38 фамилий. Для следующих 7 точное соответствие учебному репозиторию не подтверждено; не назначаю им проценты.</p><ul><li>№ 1 · Мкртчян: тренажёр интервальных повторений</li><li>№ 3 · Рахимов: генератор вариантов контрольных работ</li><li>№ 16 · Рамазанов: сплиттер счетов</li><li>№ 33 · Евдокимов: судоку (репозиторий zabludshiy совпадает по теме, автор не подтверждён)</li><li>№ 35 · Журавков: пошаговая игра с ИИ</li><li>№ 41 · Турсунов: учёт покупок, чеков и гарантий</li><li>№ 45 · Озодбоев: пакетная обработка изображений<small>Новый репозиторий ozodboev: 3 коммита, последний 23.12 в 07:35 МСК (4b01583). В коде фактически дневник питания на Rust / Axum / SQLite: записи, продукты, порции, калории и нутриенты, дневные итоги. PLAN.md нет, Sky отвечает 503. Тема отличается от №45; оценка по ней не присвоена.</small></li></ul></section><details class="method"><summary>О проверке и методике оценки</summary><div class="method-body"><p class="meta">Утренний контроль: 33 декабрьских репозитория сверены, 32 в таблице. 31 совпал по фамилии и теме, zabludshiy совпал по теме №33 без подтверждённой фамилии. Новый ozodboev не ранжирован: фактическая тема отличается от №45. Прочитано 28 PLAN.md, проверены ключевые файлы реализации, тестовые файлы и 33 адреса Sky. Проверка не равна полному запуску тестов или приёмке преподавателем.</p><p class="meta">Как читать оценку: 0% — пусто; 1% — план/шаблон; 2–30% — отдельные функции; 35–70% — частичная реализация; 75–90% — основные требования подтверждены по коду, докам и доступному демо; 100% отмечает сдачу по сообщению XII. Проценты ориентировочные, не официальные баллы.</p></div></details><footer><a href="https://gist.github.com/AgnimaGocran/65d7cd1c3546b3fcfc8017ae00f71df6" target="_blank" rel="noopener noreferrer">Список тем преподавателя</a><span>Создатель XII</span></footer></main><script>
+const input=document.querySelector('#q'), body=document.querySelector('tbody'), rows=[...body.rows];
+const buttons=[...document.querySelectorAll('[data-sort]')], filters=[...document.querySelectorAll('[data-filter]')], sort=document.querySelector('#sort-mode');
+let key='rank', direction=1, activeFilter='all';
+const pct=row=>Number.parseInt(row.cells[2].textContent,10);
+const hasDemo=row=>[...row.querySelectorAll('a.project-site')].some(a=>a.textContent.trim()==='Открыть сайт');
+const isDone=row=>row.cells[1].textContent.includes('Проект сдан');
+const count=rows.length;
+document.querySelector('#stat-total').textContent=count;
+document.querySelector('#stat-demo').textContent=rows.filter(hasDemo).length;
+document.querySelector('#stat-done').textContent=rows.filter(isDone).length;
+const scores=rows.map(pct).filter(Number.isFinite);
+document.querySelector('#stat-avg').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+'%':'—';
+for(const row of rows){
+ const n=pct(row);
+ const chip=document.createElement('span');chip.className='rank-chip';chip.textContent=row.cells[0].textContent.trim();row.cells[0].replaceChildren(chip);
+ if(Number.isFinite(n)){
+  row.dataset.progress=n>=100?'done':n>=75?'high':n>=35?'mid':'low';
+  const track=document.createElement('div');track.className='progress-track';track.setAttribute('aria-hidden','true');
+  const fill=document.createElement('div');fill.className='progress-fill';fill.style.setProperty('--value',Math.max(0,Math.min(100,n))+'%');
+  track.append(fill);row.cells[2].append(track);
+ }
+}
+function filterMatch(row){
+ switch(activeFilter){
+  case 'demo':return hasDemo(row);
+  case 'done':return isDone(row);
+  case 'high':return pct(row)>=75;
+  case 'start':return pct(row)<=1;
+  default:return true;
+ }
+}
 function render(){
-  const query=input.value.trim().toLowerCase();
-  rows.sort((a,b)=>{
-    const x=a.dataset[key], y=b.dataset[key];
-    if(key==='commits'||key==='date'){const ax=key==='commits'?Number(x)<0:!x, by=key==='commits'?Number(y)<0:!y;if(ax!==by)return ax?1:-1;}
-    return direction*(key==='rank'||key==='commits'?Number(x)-Number(y):x.localeCompare(y)) || Number(a.dataset.rank)-Number(b.dataset.rank);
-  });
-  for(const row of rows){row.hidden=!row.textContent.toLowerCase().includes(query);body.append(row);}
-  document.querySelector('#empty').hidden=rows.some(row=>!row.hidden);
-  for(const button of buttons){
-    const active=button.dataset.sort===key;
-    button.parentElement.setAttribute('aria-sort',active?(direction>0?'ascending':'descending'):'none');
-    button.textContent=button.textContent.replace(/ [↑↓]$/,'')+(active?(direction>0?' ↑':' ↓'):'');
-  }
+ const query=input.value.trim().toLowerCase();
+ rows.sort((a,b)=>{
+  const x=a.dataset[key],y=b.dataset[key];
+  if(key==='commits'||key==='date'){const ax=key==='commits'?Number(x)<0:!x,by=key==='commits'?Number(y)<0:!y;if(ax!==by)return ax?1:-1}
+  return direction*(key==='rank'||key==='commits'?Number(x)-Number(y):x.localeCompare(y))||Number(a.dataset.rank)-Number(b.dataset.rank);
+ });
+ let shown=0;
+ for(const row of rows){row.hidden=!(row.textContent.toLowerCase().includes(query)&&filterMatch(row));if(!row.hidden)shown++;body.append(row)}
+ document.querySelector('#empty').hidden=shown>0;
+ document.querySelector('#result-count').textContent=shown+' / '+count;
+ for(const b of buttons){const active=b.dataset.sort===key;b.parentElement.setAttribute('aria-sort',active?(direction>0?'ascending':'descending'):'none')}
+ sort.value=key+':'+direction;
 }
 input.addEventListener('input',render);
-for(const button of buttons)button.addEventListener('click',()=>{
-  const next=button.dataset.sort;
-  direction=next===key?-direction:(next==='date'||next==='commits'?-1:1);
-  key=next;
-  render();
-});
-</script></html>
+sort.addEventListener('change',()=>{const [k,d]=sort.value.split(':');key=k;direction=Number(d);render()});
+for(const button of buttons)button.addEventListener('click',()=>{const next=button.dataset.sort;direction=next===key?-direction:(next==='date'||next==='commits'?-1:1);key=next;render()});
+for(const button of filters)button.addEventListener('click',()=>{activeFilter=button.dataset.filter;for(const b of filters)b.setAttribute('aria-pressed',String(b===button));render()});
+render();
+</script></body></html>
